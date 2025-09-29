@@ -14,9 +14,14 @@ const { cancelStaleOrders } = require('./services/cronService');
 const app = express();
 const server = http.createServer(app);
 
+// in backend/src/server.js
 const io = new Server(server, {
   cors: {
-    origin: ["http://localhost:3000", "http://localhost:3001", "http://localhost:3002"],
+    origin: [
+      "http://localhost:3000", 
+      "http://localhost:3001",
+      "https://your-vercel-app-name.vercel.app" // ADD YOUR VERCEL URL HERE
+    ],
     methods: ["GET", "POST"]
   }
 });
@@ -44,3 +49,4 @@ server.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   cancelStaleOrders(io);
 });
+
