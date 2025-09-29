@@ -1,0 +1,19 @@
+body { margin: 0; font-family: sans-serif; background-color: #f4f4f9; color: #333; }
+.container { display: flex; padding: 2rem; gap: 2rem; }
+.menu-section { flex: 2; }
+.cart-section { flex: 1; border-left: 1px solid #ddd; padding-left: 2rem; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; }
+button { padding: 0.5rem 1rem; border: none; background-color: #007bff; color: white; border-radius: 4px; cursor: pointer; transition: background-color 0.2s; }
+button:disabled { background-color: #ccc; cursor: not-allowed; }
+button:hover:not(:disabled) { background-color: #0056b3; }
+.error { color: #d9534f; }
+.countdown { font-size: 2.5rem; font-weight: bold; color: #333; }
+.cart-list { list-style: none; padding: 0; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; padding: 0.25rem; }
+.cart-item-controls { display: flex; align-items: center; gap: 0.75rem; }
+.cart-item-controls button { padding: 0.1rem 0.6rem; font-weight: bold; }
+.pending-orders-section { margin-top: 2rem; border-top: 1px solid #ddd; padding-top: 1rem; }
+.order-timer { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; border: 1px solid #eee; border-radius: 4px; margin-bottom: 0.5rem; }
+.order-timer.expired { color: #999; text-decoration: line-through; }
+.client-details { display: flex; flex-direction: column; gap: 0.5rem; margin: 1rem 0; }
+.client-details input { padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px; }
