@@ -14,14 +14,10 @@ const { cancelStaleOrders } = require('./services/cronService');
 const app = express();
 const server = http.createServer(app);
 
-// in backend/src/server.js
+// Socket.IO CORS setting: allow all origins
 const io = new Server(server, {
   cors: {
-    origin: [
-      "http://localhost:3000", 
-      "http://localhost:3001",
-      "https://your-vercel-app-name.vercel.app" // ADD YOUR VERCEL URL HERE
-    ],
+    origin: "*", // All origins allowed
     methods: ["GET", "POST"]
   }
 });
@@ -29,7 +25,8 @@ const io = new Server(server, {
 app.set('socketio', io);
 const PORT = process.env.PORT || 8000;
 
-app.use(cors());
+// Express CORS setting: allow all origins
+app.use(cors()); // No options = allow all origins
 app.use(express.json());
 
 app.use('/api/auth', authRoutes);
@@ -49,4 +46,3 @@ server.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   cancelStaleOrders(io);
 });
-
